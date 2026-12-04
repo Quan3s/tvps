@@ -1,0 +1,26 @@
+# sshd configuration for the tvps container
+Port 8022
+AddressFamily any
+ListenAddress 0.0.0.0
+ListenAddress ::
+
+Protocol 2
+
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+PermitEmptyPasswords no
+
+KbdInteractiveAuthentication no
+ChallengeResponseAuthentication no
+UsePAM no
+
+Subsystem sftp /usr/lib/openssh/sftp-server
+
+X11Forwarding no
+PrintMotd no
+PidFile /run/sshd.pid
