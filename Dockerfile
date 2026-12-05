@@ -39,7 +39,7 @@ RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 8022
 
-# SSH_AUTHORIZED_KEYS (newline-separated public keys) and SSH_PASSWORD (root password)
+# SSH_AUTHORIZED_KEYS (newline-separated public keys) and SSH_PASSWORD (root password; default "root")
 # can be provided as environment variables / Railway service variables.
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

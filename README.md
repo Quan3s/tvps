@@ -24,9 +24,9 @@ Railway exposes `RAILWAY_TCP_PROXY_DOMAIN` / `RAILWAY_TCP_PROXY_PORT` when a TCP
 
 ## SSH auth
 
-Set one or both as service variables (never commit secrets):
+Set either or both as service variables (never commit secrets):
 
-- `SSH_PASSWORD` — password for `root`
+- `SSH_PASSWORD` — password for `root`; **defaults to `root` when unset or empty**. Set a strong value in production.
 - `SSH_AUTHORIZED_KEYS` — newline-separated SSH public keys appended to `/root/.ssh/authorized_keys`
 
 ## Local run

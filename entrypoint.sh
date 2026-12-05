@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Optional root password: set SSH_PASSWORD env (e.g. Railway service variable).
-if [[ -n "${SSH_PASSWORD:-}" ]]; then
-  printf 'root:%s\n' "$SSH_PASSWORD" | chpasswd
-fi
+# Root password: SSH_PASSWORD env (e.g. Railway service variable), default "root".
+# WARNING: default "root" is insecure; set SSH_PASSWORD or SSH_AUTHORIZED_KEYS in production.
+printf 'root:%s\n' "${SSH_PASSWORD:-root}" | chpasswd
 
 # Optional authorized public keys: SSH_AUTHORIZED_KEYS, newline-separated.
 if [[ -n "${SSH_AUTHORIZED_KEYS:-}" ]]; then
